@@ -18,3 +18,10 @@ Before updating Crossterm, review the [local patches](vendor/crossterm/README.na
 ## Releases
 
 Use the release date and daily counter described in the [changelog](CHANGELOG.md). Update the package version in `Cargo.toml`, refresh the Nana entry in `Cargo.lock`, and document any incompatible configuration changes in the release notes.
+
+Run the **Release archives** workflow on the release commit. Each native runner
+builds with the lockfile, checks the staged executable's version and packages
+the applicable dependency notices. To reproduce locally, run
+`cargo build --release --locked` followed by `python3 scripts/package_release.py`.
+Check the archives in `target/dist`. Publish the three archives and SHA256SUMS
+only after CI and the packaging workflow pass on the same commit.

@@ -1,0 +1,28 @@
+name: Release archives
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cargo build --release --locked
+      - run: python3 scripts/package_release.py
+        if: runner.os != 'Windows'
+      - run: python scripts/package_release.py
+        if: runner.os == 'Windows'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nana-${{ matrix.os }}
+          path: target/dist/*
+          if-no-files-found: error
