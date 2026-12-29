@@ -165,7 +165,7 @@ pub(crate) fn open_disk_file(path: &Path, write: bool) -> io::Result<File> {
 }
 
 pub(crate) fn discard(file: &File) -> io::Result<()> {
-    let info = FILE_DISPOSITION_INFO { DeleteFile: true };
+    let info = FILE_DISPOSITION_INFO { DeleteFile: 1 };
     // Removal is tied to this file object, never a second lookup of its name.
     if unsafe {
         SetFileInformationByHandle(
