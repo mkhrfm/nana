@@ -130,6 +130,9 @@ class SystemClipboardAcceptance(unittest.TestCase):
                     ["cargo", "run", "--quiet", "--locked", "--", "--config", config, path],
                     cwd=terminal_helpers.ROOT, stdin=slave, stdout=stream,
                     stderr=slave, start_new_session=True,
+                    # With no controlling tty and redirected stdout, Crossterm
+                    # uses tput to determine the terminal size.
+                    env=os.environ | {"TERM": "xterm-256color"},
                 ) as process:
                     try:
                         deadline = time.monotonic() + 60
