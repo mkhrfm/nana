@@ -2,6 +2,11 @@
 
 Nana uses calendar versions in the form `YYYY.MMDD.N`. The middle number is the release month times 100 plus the day, without leading zeros. The release counter starts at 1 each day. For example, `2027.105.2` is the second release on January 5, 2027. Git tags use a `v` prefix.
 
+## 2026.1230.2 (2026-12-30)
+
+- Add Linux ARM64 glibc and Linux x86-64 and ARM64 musl release archives.
+- Install or update Nana on Apple Silicon macOS and Linux with the shell installer. It checks SHA-256 and the executable version before replacing an existing installation.
+
 ## 2026.1230.1 (2026-12-30)
 
 - Edit UTF-8 files and piped input with bounded memory, undo and redo, and recovery files.

@@ -9,9 +9,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, ubuntu-24.04, windows-2025]
+        os: [macos-15, ubuntu-24.04, ubuntu-24.04-arm, windows-2025]
+        include:
+          - os: ubuntu-24.04
+            musl: x86_64-unknown-linux-musl
+          - os: ubuntu-24.04-arm
+            musl: aarch64-unknown-linux-musl
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -21,8 +26,43 @@ jobs:
         if: runner.os != 'Windows'
       - run: python scripts/package_release.py
         if: runner.os == 'Windows'
+      - name: Test Linux builds and package static musl binary
+        if: matrix.musl
+        env:
+          TARGET: ${{ matrix.musl }}
+        run: |
+          cargo test --locked
+          rustup target add "$TARGET"
+          cargo test --locked --target "$TARGET"
+          cargo build --locked --release --target "$TARGET"
+          binary="target/$TARGET/release/nana"
+          readelf -l -d "$binary" > elf.txt
+          if grep -E 'INTERP|NEEDED' elf.txt; then exit 1; fi
+          python3 scripts/package_release.py --target "$TARGET"
+          docker run --rm -v "$PWD/$binary:/nana:ro" alpine:3 /nana --version
       - uses: actions/upload-artifact@v7
         with:
           name: nana-${{ matrix.os }}
           path: target/dist/*
+          if-no-files-found: error
+
+  checksums:
+    needs: package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: nana-*
+          merge-multiple: true
+          path: dist
+      - working-directory: dist
+        run: |
+          archives=(nana-v*.tar.gz nana-v*.zip)
+          test "${#archives[@]}" -eq 6
+          sha256sum "${archives[@]}" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: dist/*
           if-no-files-found: error

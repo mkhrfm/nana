@@ -476,7 +476,7 @@ dependencies = [
 
 [[package]]
 name = "nana"
-version = "2026.1230.1"
+version = "2026.1230.2"
 dependencies = [
  "base64",
  "crossterm",

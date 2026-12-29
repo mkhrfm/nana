@@ -23,5 +23,20 @@ Run the **Release archives** workflow on the release commit. Each native runner
 builds with the lockfile, checks the staged executable's version and packages
 the applicable dependency notices. To reproduce locally, run
 `cargo build --release --locked` followed by `python3 scripts/package_release.py`.
-Check the archives in `target/dist`. Publish the three archives and SHA256SUMS
-only after CI and the packaging workflow pass on the same commit.
+Check the archives in `target/dist`. Each Linux runner also builds for its
+own architecture with musl. To reproduce that step, set `TARGET` to
+`x86_64-unknown-linux-musl` or `aarch64-unknown-linux-musl` on the matching
+Linux host, then run:
+
+```sh
+rustup target add "$TARGET"
+cargo build --locked --release --target "$TARGET"
+python3 scripts/package_release.py --target "$TARGET"
+```
+
+After CI and the packaging workflow pass on the same commit, unpack the
+combined `release` artifact and run `sha256sum -c SHA256SUMS` inside it.
+Publish the six archives and SHA256SUMS as individual assets on the GitHub
+release tagged `v<VERSION>`. Keep the filenames and checksum format unchanged.
+The installer resolves the version from the archive name in SHA256SUMS.
+The workflow does not publish a release.

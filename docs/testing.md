@@ -262,3 +262,13 @@ Verify listing, switching from dark to light, and preserving the current theme o
 - At 80×60 with wrapping on and off, move down 1,200 lines, then issue 600 Up movements with redraws. The upward pass must parse at most 856 lines. Reversing direction within the previously displayed range must parse zero lines.
 - At 80×60 with wrapping on and off, move down 4,000 lines, then issue 68 PageUp movements with redraws. Reparse at most 512 document lines per page.
 - Compare colors for multiline syntax and after edits with an independent Syntect parse. In PTY tests, check Ctrl+P and Ctrl+U movement and the saved edit positions. Keep the tests for downward movement and exceeded cache budgets passing.
+
+## Shell installer and Linux archives
+
+Run `python3 scripts/run_acceptance.py --files tests/acceptance/test_install.py`
+to pipe the installer to sh with temporary homes, simulated OS commands
+and an offline curl stub. This suite runs under `make verify`.
+The manual Release archives workflow runs locked Rust tests on both Linux
+architectures with glibc and musl, checks musl binaries for ELF interpreter
+and dynamic library dependencies, and runs their version command in Alpine.
+These checks do not exercise interactive terminal behavior on Alpine.

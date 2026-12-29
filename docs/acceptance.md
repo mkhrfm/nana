@@ -10,6 +10,7 @@ These criteria describe Nana's expected behavior. See [Testing](testing.md) for 
 - [Language modes and highlighting](#language-modes-and-highlighting)
 - [Themes and selection colors](#themes-and-selection-colors)
 - [Rendering and platform limits](#rendering-and-platform-limits)
+- [Shell installer](#shell-installer)
 
 ## Files and recovery
 
@@ -588,3 +589,9 @@ Nana uses `ratatui` for rendering and `crossterm` for terminal input and control
 - External formatter and linter integration
 - Displaying active IME composition
 - Syntax highlighting and comment toggling for unsupported language modes
+
+## Shell installer
+
+- Select the matching Apple Silicon macOS or Linux x86-64/ARM64 glibc/musl archive from the latest or explicitly requested release. Reject unknown platforms and missing or ambiguous checksums.
+- Verify SHA-256 before extracting the executable. Check its version before replacing the destination in the same filesystem. A failed download, checksum, extraction or version check preserves the installed binary.
+- Respect an absolute prefix, default to `~/.local/bin/nana`, refuse symlink destinations and leave user configuration and shell profiles untouched.

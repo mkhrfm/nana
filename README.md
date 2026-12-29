@@ -35,6 +35,40 @@ These images show terminal output captured from Nana in an 80 × 26 tmux pane. T
 
 ## Install
 
+### Shell installer
+
+On Apple Silicon macOS or x86-64 / ARM64 Linux (glibc or musl), run
+the following command to install or update to the latest release.
+The selected release must include your platform. Version 2026.1230.1
+only includes Apple Silicon and x86-64 glibc builds for this installer.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mkhrfm/nana/main/install.sh | sh
+```
+
+This runs code from the current main branch. To inspect it first, download
+it into an empty directory and read it before running the last command.
+Omit `--version` to select the latest release.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mkhrfm/nana/main/install.sh -o install.sh
+cat install.sh
+sh install.sh --version 2026.1230.1 --prefix "$HOME/.local"
+```
+
+The installer uses curl, tar with gzip support, awk, grep, mktemp and
+either sha256sum or shasum. Linux detection uses getconf or ldd.
+It checks the archive against the release's SHA256SUMS before running
+the binary. This check depends on the integrity of the release itself.
+
+By default it replaces any regular file at `~/.local/bin/nana` and refuses
+symlinks. Use an absolute prefix to install into another prefix's `bin`
+directory. No sudo is needed for a user-owned prefix. The installer leaves
+your settings and shell startup files alone. If needed, add
+`export PATH="$HOME/.local/bin:$PATH"` to your shell profile.
+Check `command -v nana` and `nana --version`. To uninstall the default
+installation, run `rm "$HOME/.local/bin/nana"`. This preserves your settings.
+
 ### Homebrew
 
 On Apple Silicon macOS or x86-64 Linux with glibc, install the prebuilt
@@ -58,6 +92,9 @@ Download the archive for your system and `SHA256SUMS` from the
 | --- | --- | --- |
 | macOS (Apple Silicon) | `aarch64-apple-darwin.tar.gz` | `shasum -a 256 FILE` |
 | Linux (x86-64, glibc) | `x86_64-unknown-linux-gnu.tar.gz` | `sha256sum FILE` |
+| Linux (ARM64, glibc) | `aarch64-unknown-linux-gnu.tar.gz` | `sha256sum FILE` |
+| Linux (x86-64, musl) | `x86_64-unknown-linux-musl.tar.gz` | `sha256sum FILE` |
+| Linux (ARM64, musl) | `aarch64-unknown-linux-musl.tar.gz` | `sha256sum FILE` |
 | Windows (x64) | `x86_64-pc-windows-msvc.zip` | `Get-FileHash FILE -Algorithm SHA256` in PowerShell |
 
 Replace `FILE` with the downloaded filename. Compare the hash with the

@@ -1,5 +1,6 @@
-"""Package a native cargo build --release --locked from the repository root."""
+"""Package a release build runnable on the packaging host."""
 
+import argparse
 import json
 from pathlib import Path
 import shutil
@@ -31,8 +32,13 @@ def copy_notices(package, destination):
 
 
 def main():
-    host = next(line.split()[1] for line in output("rustc", "-vV").splitlines()
-                if line.startswith("host:"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--target", help="same target as cargo build --target")
+    args = parser.parse_args()
+    host = args.target or next(
+        line.split()[1] for line in output("rustc", "-vV").splitlines()
+        if line.startswith("host:")
+    )
     metadata = json.loads(output("cargo", "metadata", "--locked", "--format-version",
                                  "1", "--filter-platform", host))
     root = metadata["resolve"]["root"]
@@ -40,7 +46,8 @@ def main():
     version = packages[root]["version"]
     target = Path(metadata["target_directory"])
     windows = sys.platform == "win32"
-    binary = target / "release" / ("nana.exe" if windows else "nana")
+    build = target / args.target if args.target else target
+    binary = build / "release" / ("nana.exe" if windows else "nana")
     name = f"nana-v{version}-{host}"
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp) / name
