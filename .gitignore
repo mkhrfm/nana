@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.DS_Store
+/target/
+
+# Nana recovery files
+*.save
+*.save.[0-9]*
+
+# Temporary files left by interrupted saves
+.nana-[0-9]*-[0-9]*
+.nana-stage-[0-9]*-[0-9]*/

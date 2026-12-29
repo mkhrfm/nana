@@ -1,0 +1,81 @@
+name = "nana-light"
+
+[common]
+foreground = "#292632"
+background = "#D0CBD8"
+selection-foreground = "#292632"
+selection-background = "#FFB3D9"
+cursor-foreground = "#FFFFFF"
+cursor-background = "#292632"
+
+[status]
+foreground = "#292632"
+background = "#E6E1EA"
+keyword-foreground = "#087F8C"
+
+[status.notice]
+foreground = "#292632"
+background = "#E6E1EA"
+keyword-foreground = "#557B24"
+
+[status.error]
+foreground = "#292632"
+background = "#E6E1EA"
+keyword-foreground = "#C44555"
+
+[prompt]
+foreground = "#292632"
+background = "#E6E1EA"
+cursor-foreground = "#FFFFFF"
+cursor-background = "#292632"
+
+[prompt.selection]
+foreground = "#292632"
+background = "#FFB3D9"
+
+[prompt.choices]
+affirmative-foreground = "#557B24"
+negative-foreground = "#C44555"
+cancel-foreground = "#9A5700"
+
+[popup]
+foreground = "#292632"
+background = "#FBF9FC"
+border-foreground = "#B95084"
+title-foreground = "#087F8C"
+key-foreground = "#006364"
+description-foreground = "#7B500E"
+
+[popup.selection]
+foreground = "#292632"
+background = "#FFB3D9"
+key-foreground = "#003F40"
+description-foreground = "#613802"
+
+[info-bar]
+foreground = "#292632"
+background = "#BBB5C5"
+separator = " | "
+separator-foreground = "#706A79"
+
+[info-bar.items]
+file-name-foreground = "#292632"
+language-mode-foreground = "#292632"
+encoding-foreground = "#292632"
+line-ending-foreground = "#292632"
+indent-foreground = "#292632"
+position-foreground = "#292632"
+cursor-codepoint-foreground = "#292632"
+cursor-syntax-foreground = "#292632"
+syntax-foreground = "#292632"
+wrap-foreground = "#292632"
+macro-foreground = "#292632"
+read-only-foreground = "#292632"
+modified-foreground = "#292632"
+last-key-foreground = "#292632"
+
+[completion.pending]
+foreground = "#808080"
+
+[sticky-scroll]
+background = "#BBB5C5"

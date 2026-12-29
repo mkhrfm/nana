@@ -1,0 +1,8 @@
+**/target/
+**/.idea/
+**/.vscode/
+**/*.rs.bk
+**/Cargo.lock
+
+# Nana runs standalone vendor tests with --locked.
+!Cargo.lock

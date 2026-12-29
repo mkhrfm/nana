@@ -1,0 +1,43 @@
+%YAML 1.2
+---
+name: SSH Config
+file_extensions:
+  - ssh
+  - sshconfig
+scope: source.ssh-config
+contexts:
+  main:
+    - match: '^\s*(?i:Host|Match)\b'
+      scope: keyword.control.ssh-config
+      push: host-patterns
+    - match: '^\s*[A-Za-z][A-Za-z0-9]*\b'
+      scope: entity.name.attribute.ssh-config
+      push: directive-values
+    - match: '#.*$'
+      scope: comment.line.number-sign.ssh-config
+  host-patterns:
+    - match: '#.*$'
+      scope: comment.line.number-sign.ssh-config
+      pop: true
+    - match: '"[^"\n]*"'
+      scope: string.quoted.double.ssh-config
+    - match: '\S+'
+      scope: string.unquoted.host-pattern.ssh-config
+    - match: '$'
+      pop: true
+  directive-values:
+    - match: '#.*$'
+      scope: comment.line.number-sign.ssh-config
+      pop: true
+    - match: '"[^"\n]*"'
+      scope: string.quoted.double.ssh-config
+    - match: '(?i)\b(?:yes|no|true|false|ask|accept-new|accept-old|always|never)\b'
+      scope: constant.language.ssh-config
+    - match: '\b[0-9]+\b'
+      scope: constant.numeric.ssh-config
+    - match: '\$[A-Za-z_][A-Za-z0-9_]*|~[^\s]*'
+      scope: variable.other.ssh-config
+    - match: '\S+'
+      scope: string.unquoted.ssh-config
+    - match: '$'
+      pop: true

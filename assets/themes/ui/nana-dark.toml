@@ -1,0 +1,81 @@
+name = "nana-dark"
+
+[common]
+foreground = "#F2E9E4"
+background = "#15171C"
+selection-foreground = "#15171C"
+selection-background = "#FF4FA3"
+cursor-foreground = "#15171C"
+cursor-background = "#FFFFFF"
+
+[status]
+foreground = "#F2E9E4"
+background = "#24272E"
+keyword-foreground = "#42E8E0"
+
+[status.notice]
+foreground = "#F2E9E4"
+background = "#24272E"
+keyword-foreground = "#B8F34A"
+
+[status.error]
+foreground = "#F2E9E4"
+background = "#24272E"
+keyword-foreground = "#FF5B6E"
+
+[prompt]
+foreground = "#F2E9E4"
+background = "#24272E"
+cursor-foreground = "#15171C"
+cursor-background = "#FFFFFF"
+
+[prompt.selection]
+foreground = "#15171C"
+background = "#FF4FA3"
+
+[prompt.choices]
+affirmative-foreground = "#B8F34A"
+negative-foreground = "#FF5B6E"
+cancel-foreground = "#FFE66D"
+
+[popup]
+foreground = "#F2E9E4"
+background = "#24272E"
+border-foreground = "#FF4FA3"
+title-foreground = "#42E8E0"
+key-foreground = "#42E8E0"
+description-foreground = "#D7B57B"
+
+[popup.selection]
+foreground = "#15171C"
+background = "#FF4FA3"
+key-foreground = "#002C2A"
+description-foreground = "#451900"
+
+[info-bar]
+foreground = "#F2E9E4"
+background = "#24272E"
+separator = " | "
+separator-foreground = "#F2E9E4"
+
+[info-bar.items]
+file-name-foreground = "#F2E9E4"
+language-mode-foreground = "#F2E9E4"
+encoding-foreground = "#F2E9E4"
+line-ending-foreground = "#F2E9E4"
+indent-foreground = "#F2E9E4"
+position-foreground = "#F2E9E4"
+cursor-codepoint-foreground = "#F2E9E4"
+cursor-syntax-foreground = "#F2E9E4"
+syntax-foreground = "#F2E9E4"
+wrap-foreground = "#F2E9E4"
+macro-foreground = "#F2E9E4"
+read-only-foreground = "#F2E9E4"
+modified-foreground = "#F2E9E4"
+last-key-foreground = "#F2E9E4"
+
+[completion.pending]
+foreground = "#808080"
+
+[sticky-scroll]
+background = "#24272E"

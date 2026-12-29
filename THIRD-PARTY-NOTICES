@@ -1,0 +1,54 @@
+Third-party notices for Nana
+============================
+
+Nana is distributed under the MIT License in the accompanying LICENSE file.
+This file records third-party components included in Nana source or generated
+into the executable. The listed components retain their own licenses; the
+Nana license does not replace those terms.
+
+Rust dependencies
+-----------------
+
+Nana uses the Rust crates declared in Cargo.toml and locked to exact versions
+in Cargo.lock. Each crate's license expression and copyright notices are in
+that crate's source package on crates.io; Cargo.lock itself does not contain
+license metadata. License expressions containing "OR" offer alternatives.
+Several dependencies offer MIT, and Nana may rely on that option where listed.
+Some transitive crates offer only Apache-2.0, Zlib, Unlicense, BSL-1.0, or
+Unicode-3.0 terms, which remain applicable to those crates.
+
+Before making a binary release, generate and include the license texts and
+copyright notices for the exact resolved dependency set (including
+platform-specific dependencies), using Cargo metadata and the locked crate
+sources. This notice file is not a substitute for that generated crate-level
+license bundle.
+
+Bundled syntax definitions
+--------------------------
+
+The following syntax definitions are bundled and compiled into Nana. Their
+upstream attribution and license texts are kept in assets/syntaxes/:
+
+- TypeScript.sublime-syntax, TypeScriptReact.sublime-syntax,
+  Dockerfile.sublime-syntax, TOML.sublime-syntax, and Swift.sublime-syntax:
+  sublime-syntaxes 0.2.0 / bat syntax collection. See
+  assets/syntaxes/Apache-2.0.txt and assets/syntaxes/MIT-bat.txt.
+- PowerShell.sublime-syntax: SublimeText PowerShell package. See
+  assets/syntaxes/PowerShell-LICENSE.txt.
+- WAST.sublime-syntax: bathos/wast-sublime-syntax, revision 6eb7302. See
+  assets/syntaxes/WAST-LICENSE.txt.
+- GitIgnore.sublime-syntax and GitCommon.sublime-syntax:
+  sublimehq/Packages, revision f3ab97b. See
+  assets/syntaxes/Sublime-Packages-LICENSE.txt.
+- CMake.sublime-syntax and CMakeCommands.sublime-syntax:
+  zyxar/Sublime-CMakeLists, revision 2560a08. See
+  assets/syntaxes/CMake-LICENSE.txt.
+- HCL.sublime-syntax: Nana adaptation of tmichel/sublime-terraform,
+  revision 5a04d0420ac315ac2707fac99e7f2a9c6e289211 (MIT). See
+  assets/syntaxes/HCL-LICENSE.txt.
+- Zig.sublime-syntax references https://ziglang.org/documentation/master/.
+- SSHConfig.sublime-syntax and SCSS.sublime-syntax are Nana-authored.
+
+When redistributing Nana, include this file, LICENSE, Cargo.lock, and the
+license files under assets/syntaxes. For binary-only distributions, include
+these same notices alongside the executable or in an accompanying archive.

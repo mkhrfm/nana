@@ -1,0 +1,66 @@
+%YAML 1.2
+---
+# Lexical highlighting based on https://ziglang.org/documentation/master/
+name: Zig
+file_extensions: [zig]
+scope: source.zig
+contexts:
+  main:
+    - match: '///|//!'
+      scope: punctuation.definition.comment.zig
+      push:
+        - meta_scope: comment.line.documentation.zig
+        - match: $\n?
+          pop: true
+    - match: '//'
+      scope: punctuation.definition.comment.zig
+      push:
+        - meta_scope: comment.line.double-slash.zig
+        - match: $\n?
+          pop: true
+    - match: '\\\\'
+      scope: punctuation.definition.string.begin.zig
+      push:
+        - meta_scope: string.quoted.other.multiline.zig
+        - match: $\n?
+          pop: true
+    - match: '@"'
+      scope: punctuation.definition.identifier.begin.zig
+      push:
+        - meta_scope: variable.other.quoted.zig
+        - include: escapes
+        - match: '"|$'
+          pop: true
+    - match: '"'
+      scope: punctuation.definition.string.begin.zig
+      push:
+        - meta_scope: string.quoted.double.zig
+        - include: escapes
+        - match: '"|$'
+          pop: true
+    - match: "'"
+      scope: punctuation.definition.string.begin.zig
+      push:
+        - meta_scope: string.quoted.single.zig
+        - include: escapes
+        - match: "'|$"
+          pop: true
+    - match: '\b(fn)\s+([A-Za-z_][A-Za-z_0-9]*)'
+      captures:
+        1: storage.type.function.zig
+        2: entity.name.function.zig
+    - match: '@[A-Za-z_][A-Za-z_0-9]*'
+      scope: support.function.builtin.zig
+    - match: '\b(addrspace|align|allowzero|and|anyframe|anytype|asm|async|await|break|callconv|catch|comptime|const|continue|defer|else|enum|errdefer|error|export|extern|fn|for|if|inline|linksection|noalias|noinline|nosuspend|opaque|or|orelse|packed|pub|resume|return|section|struct|suspend|switch|test|threadlocal|try|union|unreachable|usingnamespace|var|volatile|while)\b'
+      scope: keyword.control.zig
+    - match: '\b(bool|void|noreturn|type|anyerror|anyopaque|comptime_int|comptime_float|isize|usize|c_char|c_short|c_ushort|c_int|c_uint|c_long|c_ulong|c_longlong|c_ulonglong|c_longdouble|[iu][0-9]+|f(?:16|32|64|80|128))\b'
+      scope: storage.type.zig
+    - match: '\b(true|false|null|undefined)\b'
+      scope: constant.language.zig
+    - match: '\b0x[0-9a-fA-F][0-9a-fA-F_]*(?:\.[0-9a-fA-F_]+)?(?:[pP][+-]?[0-9][0-9_]*)?\b|\b0b[01][01_]*\b|\b0o[0-7][0-7_]*\b|\b[0-9][0-9_]*(?:\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9][0-9_]*)?\b'
+      scope: constant.numeric.zig
+    - match: '[+*/%=!<>&|^~?:-]'
+      scope: keyword.operator.zig
+  escapes:
+    - match: '\\(?:[nrt\\\x27"]|x[0-9a-fA-F]{2}|u\{[0-9a-fA-F]+\})'
+      scope: constant.character.escape.zig

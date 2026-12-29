@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>nana-dark</string>
+	<key>settings</key>
+	<array>
+		<dict>
+			<key>settings</key>
+			<dict>
+				<key>background</key><string>#1D1E1F</string>
+				<key>foreground</key><string>#F2E9E4</string>
+				<key>caret</key><string>#FFFFFF</string>
+				<key>selection</key><string>#FF4FA3</string>
+				<key>selectionForeground</key><string>#15171C</string>
+				<key>lineHighlight</key><string>#30343C</string>
+				<key>gutter</key><string>#1D1E1F</string>
+				<key>gutterForeground</key><string>#858B98</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Comments</string>
+			<key>scope</key><string>comment, punctuation.definition.comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#898391</string><key>fontStyle</key><string>italic</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Keywords and storage</string>
+			<key>scope</key><string>keyword, storage, storage.type, storage.modifier</string>
+			<key>settings</key><dict><key>foreground</key><string>#C792EA</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Control keywords and operators</string>
+			<key>scope</key><string>keyword.control, keyword.operator</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF6B6B</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Types, classes, enums, structs, and impls</string>
+			<key>scope</key><string>entity.name.type, entity.name.class, entity.name.enum, entity.name.struct, entity.name.impl, entity.name.module, entity.name.table, support.type, support.class</string>
+			<key>settings</key><dict><key>foreground</key><string>#42E8E0</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Functions</string>
+			<key>scope</key><string>entity.name.function, support.function, support.macro</string>
+			<key>settings</key><dict><key>foreground</key><string>#42E8E0</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>YAML keys and tag names</string>
+			<key>scope</key><string>entity.name.tag</string>
+			<key>settings</key><dict><key>foreground</key><string>#78A9FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Strings and characters</string>
+			<key>scope</key><string>string, character</string>
+			<key>settings</key><dict><key>foreground</key><string>#B8F34A</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Numbers and constants</string>
+			<key>scope</key><string>constant.numeric, constant.language, constant.character, constant.other.color</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF9B54</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>TOC list line numbers</string>
+			<key>scope</key><string>meta.toc-list.line-number</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF9B54</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Variables and parameters</string>
+			<key>scope</key><string>variable, variable.parameter, entity.name.label, constant.other</string>
+			<key>settings</key><dict><key>foreground</key><string>#78A9FF</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Punctuation</string>
+			<key>scope</key><string>punctuation</string>
+			<key>settings</key><dict><key>foreground</key><string>#A9C7F5</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Deleted content</string>
+			<key>scope</key><string>punctuation.definition.deleted, markup.deleted</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF6B6B</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Inserted content</string>
+			<key>scope</key><string>punctuation.definition.inserted, markup.inserted</string>
+			<key>settings</key><dict><key>foreground</key><string>#9ECE6A</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Markup headings</string>
+			<key>scope</key><string>markup.heading</string>
+			<key>settings</key><dict><key>foreground</key><string>#7AA2F7</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Markup emphasis</string>
+			<key>scope</key><string>markup.bold</string>
+			<key>settings</key><dict><key>foreground</key><string>#FF4FA3</string><key>fontStyle</key><string>bold</string></dict>
+		</dict>
+		<dict>
+			<key>name</key><string>Markup links</string>
+			<key>scope</key><string>markup.underline.link</string>
+			<key>settings</key><dict><key>foreground</key><string>#42E8E0</string><key>fontStyle</key><string>underline</string></dict>
+		</dict>
+	</array>
+</dict>
+</plist>

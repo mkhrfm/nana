@@ -1,0 +1,31 @@
+# Nana configuration
+# Run nana --config-reference for settings, defaults, and examples.
+
+[theme]
+ui = "nana-dark"
+syntax = "nana-dark"
+
+[settings.common]
+line-numbers = true
+wrap = false
+# indent-style = "space"
+# indent-width = 4
+# search-mode = "case-sensitive"
+last-key = false
+sticky-scroll = true
+sticky-scroll-lines = 5
+highlight-matching-brackets = true
+surround-selection = true
+
+# Defining a pair list replaces the built-in pair list for this scope.
+# [[settings.common.surround-pairs]]
+# triggers = ["(", ")"]
+# start = "("
+# end = ")"
+
+[completion]
+mode = "file"
+# base-url = "http://127.0.0.1:1234/v1"
+# model = "Qwen2.5-Coder-7B-Instruct"
+# max-candidates = 3
+# temperature = 0.2

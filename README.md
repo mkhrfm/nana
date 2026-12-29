@@ -1,0 +1,91 @@
+# Nana
+
+Nana is a terminal text editor written in Rust. Select text with the keyboard or mouse, edit at multiple cursors, search and replace with regular expressions, and highlight code by language.
+
+![Rust source in Nana with the dark theme](docs/images/dark.png)
+
+## Features
+
+- **Large files.** Open a document without loading it all into memory. Nana reads pages on demand and uses temporary disk space for edits. See [storage limits](docs/bounded-storage.md).
+- **Editing.** Work with Unicode graphemes, rectangular selections, multiple cursors, keyboard macros, and undo and redo.
+- **Navigation.** Jump between marks, search incrementally, and keep enclosing declarations visible with Sticky Scroll.
+- **Customization.** Choose UI and syntax themes independently. Bind keys by mode and define command aliases.
+- **Completion.** Press Ctrl+W for suggestions from the document or configure an OpenAI-compatible server.
+
+<details>
+<summary>See the light theme, multiple cursors, command list, and inline completion</summary>
+
+| Light theme | Editing three names at once |
+| --- | --- |
+| ![Light theme](docs/images/light.png) | ![Three cursors inserting a prefix](docs/images/multi.png) |
+| **Command list** | **Inline completion** |
+| ![Commands with shortcut hints](docs/images/commands.png) | ![A suggested line of Rust](docs/images/ai.png) |
+
+These images show terminal output captured from Nana in an 80 × 26 tmux pane. The completion example uses a local mock server.
+
+</details>
+
+## Platforms
+
+| Target | Verification |
+| --- | --- |
+| macOS | Local Rust tests, pseudoterminal tests, and system clipboard checks |
+| Linux | [Ubuntu CI workflow](.github/workflows/ci.yml). Check the run for the commit you use. |
+| Windows 11 x64 | Windows Terminal and local NTFS. See the [Windows test procedure](docs/windows-testing.md). |
+
+## Build and run
+
+On macOS or Linux, install Git, rustup, a C linker, and Make. Run these commands from the repository root. The project requires Rust 1.101.0 or later and pins 1.101.0 in [rust-toolchain.toml](rust-toolchain.toml).
+
+```sh
+cargo build --release --locked
+./target/release/nana
+```
+
+To install Nana, run `make install`. The default destination is `~/.local/bin/nana`. With the installation directory on your `PATH`, you can open a file, disable saving, or read from a pipe.
+
+```sh
+nana notes.txt
+nana --read-only notes.txt
+git diff | nana
+```
+
+On Windows 11 x64, use Windows Terminal and a local NTFS volume. With a Rust build environment installed, run `cargo build --release --locked` and launch `target\release\nana.exe`. See [Windows tests and limitations](docs/windows-testing.md#windows-tests-over-ssh).
+
+## Essential keys
+
+| Action | Default keys |
+| --- | --- |
+| Save | Ctrl+S |
+| Quit | Ctrl+Q |
+| Browse commands | Press Ctrl+R, then Enter at the empty prompt |
+| Inspect keybindings | Press Ctrl+R, type `keybindings`, then press Enter |
+
+When you save an untitled document, Nana asks for a name. If your terminal intercepts a shortcut, see [Diagnosing terminal input](docs/terminal-key-diagnostics.md).
+
+## Configuration and completion
+
+Nana runs without a configuration file. Run `nana --init-config` to create any missing `config.toml` and `AGENTS.md` files in the configuration directory. The latter guides AI-assisted configuration edits. Run `nana --check-config` to validate your settings.
+
+See the [configuration reference](docs/config-reference.md) for settings and examples.
+
+## Privacy and recovery
+
+By default, completion searches the current document locally. If you enable `openai-compatible`, a completion request sends up to **32 KiB of document text** to the server you configure, up to 24 KiB before the cursor and 8 KiB after it. The connection uses unencrypted HTTP. Use a trusted local endpoint and avoid sending confidential text.
+
+In read-only sessions, Nana can still use [temporary disk storage](docs/bounded-storage.md) for edits. Saving and recovery file creation are disabled.
+
+On some termination signals, Nana writes unsaved content to a recovery file alongside the document or to `nana.save` in the working directory. Check for [recovery files](docs/acceptance.md#recovery-on-termination) before sharing a directory.
+
+## Documentation
+
+- [Keybindings and commands](docs/keybindings.md)
+- [UI themes](docs/ui-themes.md) and [syntax themes](docs/syntax-themes.md)
+- [Working with large files](docs/bounded-storage.md)
+- [Development and testing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+- [Reporting a vulnerability](SECURITY.md)
+
+## License
+
+Nana uses the [MIT License](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES) and the [Crossterm license](vendor/crossterm/LICENSE) for bundled components.

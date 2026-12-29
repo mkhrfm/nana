@@ -1,0 +1,112 @@
+%YAML 1.2
+---
+# Adapted from tmichel/sublime-terraform at 5a04d0420ac315ac2707fac99e7f2a9c6e289211.
+# See HCL-LICENSE.txt. HCL2 native syntax: hashicorp/hcl/hclsyntax/spec.md.
+name: HCL
+file_extensions: [hcl, tf, tfvars]
+scope: source.hcl
+variables:
+  identifier: '[\p{XID_Start}_][\p{XID_Continue}-]*'
+contexts:
+  main:
+    - include: expression
+  expression:
+    - match: '^[ \t]*({{identifier}})(?=[ \t]*(?:"[^"\n]*"[ \t]*|{{identifier}}[ \t]+)*\{)'
+      captures:
+        1: entity.name.type.hcl
+    - include: comments
+    - include: strings
+    - match: '({{identifier}})(?=[ \t]*=(?!=|>))'
+      scope: variable.other.member.hcl
+    - match: '\b(true|false|null)(?![\p{XID_Continue}-])'
+      scope: constant.language.hcl
+    - match: '\b[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?\b'
+      scope: constant.numeric.hcl
+    - match: '({{identifier}})(?=[ \t]*\()'
+      scope: support.function.hcl
+    - match: '\b(for|in|if)(?![\p{XID_Continue}-])'
+      scope: keyword.control.hcl
+    - match: '{{identifier}}'
+      scope: variable.other.hcl
+    - match: '[{]'
+      scope: punctuation.section.braces.begin.hcl
+      push:
+        - match: '[}]'
+          scope: punctuation.section.braces.end.hcl
+          pop: true
+        - include: expression
+    - match: '\['
+      scope: punctuation.section.brackets.begin.hcl
+      push:
+        - match: '\]'
+          scope: punctuation.section.brackets.end.hcl
+          pop: true
+        - include: expression
+    - match: '\('
+      scope: punctuation.section.parens.begin.hcl
+      push:
+        - match: '\)'
+          scope: punctuation.section.parens.end.hcl
+          pop: true
+        - include: expression
+    - match: '==|!=|<=|>=|&&|\|\||=>|[+*/%!=<>?:.-]'
+      scope: keyword.operator.hcl
+    - match: '[,}]'
+      scope: punctuation.separator.hcl
+  comments:
+    - match: '#|//'
+      scope: punctuation.definition.comment.hcl
+      push:
+        - meta_scope: comment.line.hcl
+        - match: $\n?
+          pop: true
+    - match: '/\*'
+      scope: punctuation.definition.comment.hcl
+      push:
+        - meta_scope: comment.block.hcl
+        - match: '\*/'
+          scope: punctuation.definition.comment.hcl
+          pop: true
+  strings:
+    - match: '<<-({{identifier}})[ \t]*\r?$'
+      scope: punctuation.definition.string.begin.hcl
+      push:
+        - meta_scope: string.unquoted.heredoc.hcl
+        - match: '^[ \t]*\1[ \t]*\r?$'
+          scope: punctuation.definition.string.end.hcl
+          pop: true
+        - include: template
+    - match: '<<({{identifier}})[ \t]*\r?$'
+      scope: punctuation.definition.string.begin.hcl
+      push:
+        - meta_scope: string.unquoted.heredoc.hcl
+        - match: '^\1[ \t]*\r?$'
+          scope: punctuation.definition.string.end.hcl
+          pop: true
+        - include: template
+    - match: '"'
+      scope: punctuation.definition.string.begin.hcl
+      push:
+        - meta_scope: string.quoted.double.hcl
+        - match: '"'
+          scope: punctuation.definition.string.end.hcl
+          pop: true
+        - match: '$'
+          pop: true
+        - match: '\\(?:[nrt"\\]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})'
+          scope: constant.character.escape.hcl
+        - include: template
+  template:
+    - match: '\$\$\{|%%\{'
+      scope: constant.character.escape.hcl
+    - match: '(\$\{|%\{)~?'
+      scope: punctuation.section.interpolation.begin.hcl
+      push:
+        - clear_scopes: 1
+        - meta_scope: meta.interpolation.hcl
+        - match: '~?\}'
+          scope: punctuation.section.interpolation.end.hcl
+          pop: true
+        - match: '\b(else|endif|endfor)(?![\p{XID_Continue}-])'
+          scope: keyword.control.hcl
+        - include: expression
