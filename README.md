@@ -33,6 +33,44 @@ These images show terminal output captured from Nana in an 80 × 26 tmux pane. T
 | Linux | [Ubuntu CI workflow](.github/workflows/ci.yml). Check the run for the commit you use. |
 | Windows 11 x64 | Windows Terminal and local NTFS. See the [Windows test procedure](docs/windows-testing.md). |
 
+## Install
+
+### Homebrew
+
+On Apple Silicon macOS or x86-64 Linux with glibc, install the prebuilt
+binary from the [Nana tap](https://github.com/mkhrfm/homebrew-tap).
+
+```sh
+brew install mkhrfm/tap/nana
+nana --version
+```
+
+To update, run `brew update` and `brew upgrade mkhrfm/tap/nana`.
+If you previously installed from source, use `command -v nana` to check
+which copy your shell runs.
+
+### GitHub Releases
+
+Download the archive for your system and `SHA256SUMS` from the
+[latest release](https://github.com/mkhrfm/nana/releases/latest).
+
+| System | Archive ending | Checksum command |
+| --- | --- | --- |
+| macOS (Apple Silicon) | `aarch64-apple-darwin.tar.gz` | `shasum -a 256 FILE` |
+| Linux (x86-64, glibc) | `x86_64-unknown-linux-gnu.tar.gz` | `sha256sum FILE` |
+| Windows (x64) | `x86_64-pc-windows-msvc.zip` | `Get-FileHash FILE -Algorithm SHA256` in PowerShell |
+
+Replace `FILE` with the downloaded filename. Compare the hash with the
+matching entry in `SHA256SUMS` before extracting. If it differs, stop.
+Open a terminal in the extracted folder and run `./nana --version` on
+macOS or Linux, or `.\nana.exe --version` in PowerShell. Add that folder
+to your `PATH` to run `nana` from other directories.
+
+The macOS binary has no Developer ID signature or Apple notarization.
+The Windows executable has no publisher signature. Gatekeeper or
+SmartScreen may warn or block execution. If you prefer to build locally,
+follow the instructions below.
+
 ## Build and run
 
 On macOS or Linux, install Git, rustup, a C linker, and Make. Run these commands from the repository root. The project requires Rust 1.101.0 or later and pins 1.101.0 in [rust-toolchain.toml](rust-toolchain.toml).
