@@ -127,7 +127,9 @@ class TerminalPasteReceiveAcceptance(unittest.TestCase):
                 receiver.write(START)
                 receiver.stream(LIMIT)
                 receiver.write(END + b"!\x13")
-                receiver.wait(lambda: path.stat().st_size == LIMIT + 7, 2)
+                # Allow the debug build to process and save the full 8 MiB
+                # on shared runners before checking the saved bytes.
+                receiver.wait(lambda: path.stat().st_size == LIMIT + 7, 10)
                 expected = hashlib.sha256()
                 for _ in range(LIMIT // len(CHUNK)):
                     expected.update(CHUNK)
