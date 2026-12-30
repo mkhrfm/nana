@@ -83,6 +83,59 @@ To update, run `brew update` and `brew upgrade mkhrfm/tap/nana`.
 If you previously installed from source, use `command -v nana` to check
 which copy your shell runs.
 
+### Scoop (Windows x64)
+
+With Scoop and Git installed, register this repository as a bucket once,
+then install Nana. Scoop manages the command shim and installation directory.
+
+```powershell
+scoop bucket add mkhrfm-nana https://github.com/mkhrfm/nana.git
+scoop install mkhrfm-nana/nana
+nana --version
+```
+
+Run `scoop update` followed by `scoop update nana` to update. To remove
+Nana and the bucket, run `scoop uninstall nana` and
+`scoop bucket rm mkhrfm-nana`. The bucket tracks the version in
+[`bucket/nana.json`](bucket/nana.json), which can lag behind GitHub Releases.
+
+### PowerShell installer (Windows x64)
+
+In Windows PowerShell 5.1 or PowerShell 7, run this command to install
+or update the latest release without administrator privileges. It runs
+code from the current main branch.
+
+```powershell
+& ([scriptblock]::Create((Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/mkhrfm/nana/main/install.ps1')))
+```
+
+To inspect the script before running it, download it to an empty directory.
+The example selects a specific version and installation directory.
+
+```powershell
+Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/mkhrfm/nana/main/install.ps1' -OutFile install.ps1
+Get-Content -LiteralPath .\install.ps1
+.\install.ps1 -Version 2026.1230.1 -InstallDir "$env:LOCALAPPDATA\Programs\Nana\bin"
+```
+
+The installer verifies SHA-256 against the release's `SHA256SUMS` and checks
+the extracted executable's version. Close Nana before updating. Choose a
+directory outside Scoop's managed files. The installer replaces an existing
+regular `nana.exe` and leaves PATH, profiles and settings alone.
+
+To run the default installation in this session, use:
+
+```powershell
+$env:Path = "$env:LOCALAPPDATA\Programs\Nana\bin;$env:Path"
+Get-Command nana
+nana --version
+```
+
+For future sessions, add `%LOCALAPPDATA%\Programs\Nana\bin` to your user
+PATH. To uninstall, remove that PATH entry if added and run
+`Remove-Item -LiteralPath "$env:LOCALAPPDATA\Programs\Nana\bin\nana.exe"`.
+Your configuration is preserved.
+
 ### GitHub Releases
 
 Download the archive for your system and `SHA256SUMS` from the

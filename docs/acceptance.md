@@ -11,6 +11,7 @@ These criteria describe Nana's expected behavior. See [Testing](testing.md) for 
 - [Themes and selection colors](#themes-and-selection-colors)
 - [Rendering and platform limits](#rendering-and-platform-limits)
 - [Shell installer](#shell-installer)
+- [Windows installation](#windows-installation)
 
 ## Files and recovery
 
@@ -595,3 +596,10 @@ Nana uses `ratatui` for rendering and `crossterm` for terminal input and control
 - Select the matching Apple Silicon macOS or Linux x86-64/ARM64 glibc/musl archive from the latest or explicitly requested release. Reject unknown platforms and missing or ambiguous checksums.
 - Verify SHA-256 before extracting the executable. Check its version before replacing the destination in the same filesystem. A failed download, checksum, extraction or version check preserves the installed binary.
 - Respect an absolute prefix, default to `~/.local/bin/nana`, refuse symlink destinations and leave user configuration and shell profiles untouched.
+
+## Windows installation
+
+- The Scoop bucket references a published x64 MSVC archive, its SHA-256 and the directory containing `nana.exe`.
+- The standalone PowerShell installer accepts Windows x64 and an absolute local installation directory. Default to `%LOCALAPPDATA%\Programs\Nana\bin`.
+- Resolve the latest or requested version from one Windows x64 checksum entry. Verify the ZIP before extracting only the expected executable. Reject a mismatched executable version before replacement.
+- Preserve existing installations on download or validation failure, refuse directory and reparse-point destinations, remove staging files and leave PATH, profiles and Nana settings unchanged.

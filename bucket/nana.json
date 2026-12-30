@@ -1,0 +1,27 @@
+{
+    "version": "2026.1230.1",
+    "description": "A lightweight terminal text editor",
+    "homepage": "https://github.com/mkhrfm/nana",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mkhrfm/nana/releases/download/v2026.1230.1/nana-v2026.1230.1-x86_64-pc-windows-msvc.zip",
+            "hash": "bd6d5784efe07ab5c0dadcb7288e17c8db3e670bbbfa73d7a866908aaa9dec00",
+            "extract_dir": "nana-v2026.1230.1-x86_64-pc-windows-msvc"
+        }
+    },
+    "bin": "nana.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mkhrfm/nana/releases/download/v$version/nana-v$version-x86_64-pc-windows-msvc.zip",
+                "extract_dir": "nana-v$version-x86_64-pc-windows-msvc"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS",
+            "regex": "$sha256\\s+\\*?$basename"
+        }
+    }
+}

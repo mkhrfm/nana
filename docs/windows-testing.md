@@ -46,3 +46,20 @@ Use Windows PowerShell and `icacls.exe` with `TEMP` on local NTFS. All six stora
 ```
 
 The test requires permission to create a window station. If creation fails, the test fails without accessing the existing clipboard. The regular Rust suite skips `isolated_roundtrip` because it runs separately and `sleeping_child` because it serves as a timeout fixture.
+
+## Installer and Scoop
+
+Build with `cargo build --locked` on Windows x64. From the repository root,
+run the following in Windows PowerShell 5.1 and PowerShell 7:
+
+```powershell
+.\tests\windows_installer.ps1 -Binary .\target\debug\nana.exe
+```
+
+The Windows CI job runs both shells with a temporary ZIP, simulated downloads
+and an isolated installation directory. It also checks the Scoop manifest
+against its update templates. This test does not run Scoop itself.
+For a live smoke test in a disposable Windows account with Scoop and Git,
+follow the README's bucket instructions after the manifest reaches main.
+Check `scoop info nana`, `Get-Command nana` and `nana --version` against the
+manifest, then uninstall Nana and remove the test bucket.

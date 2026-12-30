@@ -23,3 +23,18 @@ jobs:
           echo "RUSTUP_TOOLCHAIN=${toolchain%% *}" >> "$GITHUB_ENV"
       - run: make setup
       - run: make ci
+
+  windows-installer:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cargo build --locked
+      - name: Test Windows PowerShell 5.1 installation
+        shell: powershell
+        run: ./tests/windows_installer.ps1 -Binary ./target/debug/nana.exe
+      - name: Test PowerShell 7 installation
+        shell: pwsh
+        run: ./tests/windows_installer.ps1 -Binary ./target/debug/nana.exe

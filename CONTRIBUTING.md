@@ -40,3 +40,13 @@ Publish the six archives and SHA256SUMS as individual assets on the GitHub
 release tagged `v<VERSION>`. Keep the filenames and checksum format unchanged.
 The installer resolves the version from the archive name in SHA256SUMS.
 The workflow does not publish a release.
+
+### Scoop bucket
+
+After publishing a release, update `bucket/nana.json` in a separate commit.
+Use the published version without the tag prefix. Update the 64-bit URL
+and extraction directory to match the archive name. Verify the downloaded
+ZIP against its exact entry in the published `SHA256SUMS` before setting
+`hash` to that SHA-256 in lowercase. Check that the ZIP contains
+`<extract_dir>/nana.exe`. Keep the autoupdate templates unexpanded.
+Scoop clients read the committed manifest when they update the bucket.
