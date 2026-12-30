@@ -3,6 +3,7 @@
 param(
     [ValidatePattern('\A[0-9]+\.[0-9]+\.[0-9]+\z')]
     [string]$Version,
+    [switch]$Uninstall,
     [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\Nana\bin')
 )
 
@@ -19,8 +20,54 @@ if ($InstallDir -notmatch '^[a-zA-Z]:[\\/]') {
 
 $releases = 'https://github.com/mkhrfm/nana/releases'
 $source = if ($Version) { "download/v$Version" } else { 'latest/download' }
-$dir = [IO.Directory]::CreateDirectory($InstallDir).FullName
+$dir = [IO.Path]::GetFullPath($InstallDir)
 $dest = [IO.Path]::Combine($dir, 'nana.exe')
+$receipt = [IO.Path]::Combine($dir, '.nana-install.sha256')
+
+function Assert-NotLinked([string]$Path) {
+    try {
+        $attrs = [IO.File]::GetAttributes($Path)
+        if ($attrs -band [IO.FileAttributes]::ReparsePoint) {
+            throw "Refusing reparse point: $Path"
+        }
+    } catch [IO.FileNotFoundException], [IO.DirectoryNotFoundException] {
+        return
+    }
+}
+
+if ($Uninstall) {
+    if ($Version) { throw '-Version cannot be used with -Uninstall.' }
+    $parents = @()
+    for ($parent = [IO.DirectoryInfo]::new($dir); $parent; $parent = $parent.Parent) {
+        $parents = @($parent.FullName) + $parents
+    }
+    foreach ($pathPart in $parents) { Assert-NotLinked $pathPart }
+    Assert-NotLinked $dest
+    if ([IO.Directory]::Exists($dest)) { throw "Refusing to remove directory: $dest" }
+    if (![IO.File]::Exists($dest)) {
+        Write-Host "Nana is not installed at $dest"
+        return
+    }
+}
+Assert-NotLinked $receipt
+if ([IO.Directory]::Exists($receipt)) { throw "Invalid installer receipt: $receipt" }
+if ([IO.File]::Exists($receipt)) {
+    $recorded = [IO.File]::ReadAllText($receipt)
+    if ($recorded -notmatch '\A[a-f0-9]{64}\z') { throw "Invalid installer receipt: $receipt" }
+} elseif ($Uninstall) {
+    throw "No installer receipt for $dest. Check ownership and remove manually."
+}
+if ($Uninstall) {
+    if ((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $recorded) {
+        throw "Installed file changed. Refusing to remove $dest"
+    }
+    [IO.File]::Delete($dest)
+    [IO.File]::Delete($receipt)
+    Write-Host "Removed $dest"
+    return
+}
+
+$null = [IO.Directory]::CreateDirectory($dir)
 $work = [IO.Path]::Combine($dir, [IO.Path]::GetRandomFileName())
 $oldTls = [Net.ServicePointManager]::SecurityProtocol
 try {
@@ -58,6 +105,8 @@ try {
         throw 'Unexpected executable version.'
     }
 
+    $newReceipt = Join-Path $work 'receipt'
+    [IO.File]::WriteAllText($newReceipt, (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash)
     if (Test-Path -LiteralPath $dest) {
         $item = Get-Item -LiteralPath $dest -Force
         if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
@@ -66,6 +115,11 @@ try {
         [IO.File]::Replace($exe, $dest, (Join-Path $work 'previous.exe'))
     } else {
         [IO.File]::Move($exe, $dest)
+    }
+    if ([IO.File]::Exists($receipt)) {
+        [IO.File]::Replace($newReceipt, $receipt, (Join-Path $work 'previous.sha256'))
+    } else {
+        [IO.File]::Move($newReceipt, $receipt)
     }
     Write-Host "Installed nana $release at $dest"
     if (($env:Path -split ';') -notcontains $dir) {

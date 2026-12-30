@@ -18,9 +18,9 @@ class Installer(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.home = Path(temp.name)
+        self.home = Path(temp.name).resolve()
         self.dest = self.home / ".local/bin/nana"
-        self.env = dict(os.environ, HOME=temp.name, PATH=temp.name + ":/usr/bin:/bin",
+        self.env = dict(os.environ, HOME=str(self.home), PATH=temp.name + ":/usr/bin:/bin",
                         OS="Linux", CPU="x86_64", LIBC="gnu")
         self.stub("uname", 'case "$1" in -s) echo "$OS";; -m) echo "$CPU";; esac')
         self.stub("getconf", '[ "$LIBC" = gnu ]')
@@ -86,6 +86,55 @@ cp "$HOME/${3##*/}" "$2"
         urls = (self.home / "urls").read_text().splitlines()
         base = f"https://github.com/mkhrfm/nana/releases/download/v{VERSION}/"
         self.assertEqual(urls, [base + "SHA256SUMS", base + self.archive.name])
+
+    def test_uninstall_offline(self):
+        self.install("--uninstall")
+        self.assertFalse(self.dest.parent.exists())
+        self.install()
+        custom = self.home / "other prefix"
+        self.install("--prefix", str(custom))
+        settings = self.home / ".config/nana/config.toml"
+        settings.parent.mkdir(parents=True)
+        settings.write_text("keep")
+        other = self.dest.parent / "nana.save"
+        other.write_text("keep")
+        urls = self.home / "urls"
+        urls.unlink()
+        self.install("--uninstall", "--prefix", str(custom))
+        self.assertEqual(list((custom / "bin").iterdir()), [])
+        self.assertTrue(self.dest.exists())
+        self.install("--uninstall")
+        self.install("--uninstall")
+        self.assertEqual(list(self.dest.parent.iterdir()), [other])
+        self.assertEqual(settings.read_text(), "keep")
+        self.assertFalse(urls.exists())
+
+    def test_uninstall_refuses_unmanaged_or_modified_file(self):
+        self.install()
+        self.install("--version", VERSION, "--uninstall", success=False)
+        self.install("--uninstall", "--version", VERSION, success=False)
+        self.dest.write_text("#!/bin/sh\ntouch \"$HOME/executed\"\n")
+        self.install("--uninstall", success=False)
+        receipt = self.dest.parent / ".nana-install.sha256"
+        receipt.unlink()
+        self.install("--uninstall", success=False)
+        self.assertTrue(self.dest.exists())
+        self.assertFalse((self.home / "executed").exists())
+
+    def test_uninstall_refuses_links(self):
+        self.install()
+        alias = self.home / "linked"
+        alias.symlink_to(self.dest.parent.parent)
+        self.install("--prefix", str(alias), "--uninstall", success=False)
+        for path in (self.dest, self.dest.parent / ".nana-install.sha256"):
+            original = path.with_suffix(".original")
+            path.rename(original)
+            path.symlink_to(original)
+            self.install("--uninstall", success=False)
+            self.assertTrue(path.is_symlink())
+            path.unlink()
+            original.rename(path)
+        self.assertTrue(self.dest.is_file())
 
     def test_failed_update(self):
         self.dest.parent.mkdir(parents=True)

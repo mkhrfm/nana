@@ -267,7 +267,9 @@ Verify listing, switching from dark to light, and preserving the current theme o
 
 Run `python3 scripts/run_acceptance.py --files tests/acceptance/test_install.py`
 to pipe the installer to sh with temporary homes, simulated OS commands
-and an offline curl stub. This suite runs under `make verify`.
+and an offline curl stub. Uninstall tests verify repeated removal, custom
+prefixes, unchanged settings and refusal of links, unmanaged executables and
+modified binaries. This suite runs under `make verify`.
 The manual Release archives workflow runs locked Rust tests on both Linux
 architectures with glibc and musl, checks musl binaries for ELF interpreter
 and dynamic library dependencies, and runs their version command in Alpine.

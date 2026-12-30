@@ -58,7 +58,9 @@ run the following in Windows PowerShell 5.1 and PowerShell 7:
 
 The Windows CI job runs both shells with a temporary ZIP, simulated downloads
 and an isolated installation directory. It also checks the Scoop manifest
-against its update templates. This test does not run Scoop itself.
+against its update templates. Uninstall cases cover missing and mismatched
+records, junctions, repeated removal and preservation of adjacent files.
+This test does not run Scoop itself.
 For a live smoke test in a disposable Windows account with Scoop and Git,
 follow the README's bucket instructions after the manifest reaches main.
 Check `scoop info nana`, `Get-Command nana` and `nana --version` against the

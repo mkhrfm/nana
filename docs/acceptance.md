@@ -12,6 +12,7 @@ These criteria describe Nana's expected behavior. See [Testing](testing.md) for 
 - [Rendering and platform limits](#rendering-and-platform-limits)
 - [Shell installer](#shell-installer)
 - [Windows installation](#windows-installation)
+- [Standalone uninstall](#standalone-uninstall)
 
 ## Files and recovery
 
@@ -603,3 +604,10 @@ Nana uses `ratatui` for rendering and `crossterm` for terminal input and control
 - The standalone PowerShell installer accepts Windows x64 and an absolute local installation directory. Default to `%LOCALAPPDATA%\Programs\Nana\bin`.
 - Resolve the latest or requested version from one Windows x64 checksum entry. Verify the ZIP before extracting only the expected executable. Reject a mismatched executable version before replacement.
 - Preserve existing installations on download or validation failure, refuse directory and reparse-point destinations, remove staging files and leave PATH, profiles and Nana settings unchanged.
+
+## Standalone uninstall
+
+- Both standalone installers record the executable SHA-256 in an adjacent `.nana-install.sha256` on install and update.
+- Honor the original prefix or installation directory. Reject version selection during uninstall. Do not download assets, execute the target, create directories or modify PATH.
+- Reject links and reparse points along the path, non-regular targets and missing, invalid or mismatched records. A missing executable succeeds without changing anything.
+- Delete only the matching executable and its record. Preserve adjacent files, settings, themes, recovery files and package-manager installations.

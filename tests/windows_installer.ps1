@@ -63,6 +63,10 @@ try {
     & $installer -InstallDir $installPath
     if ((& $installed --version) -cne $versionText) { throw 'Incorrect installation' }
     [IO.File]::WriteAllText($installed, 'keep')
+    Assert-Failure 'Installed file changed' @{ Uninstall = $true }
+    Assert-Failure 'cannot be used' @{ Uninstall = $true; Version = $releaseVersion }
+    [IO.File]::Delete((Join-Path $installPath '.nana-install.sha256'))
+    Assert-Failure 'No installer receipt' @{ Uninstall = $true }
     $fixture = ('0' * 64) + "  $folder.zip"
     Assert-Failure 'SHA-256 mismatch'
     $fixture = "$line`n$line"
@@ -75,7 +79,29 @@ try {
     $route = "download/v$releaseVersion"
     & $installer -InstallDir $installPath -Version $releaseVersion
     if ((Get-FileHash $installed).Hash -ne (Get-FileHash $binaryPath).Hash) { throw 'Update failed' }
-    [IO.File]::Delete($installed)
+    $route = 'no-download'
+    $other = Join-Path $installPath 'nana.save'
+    [IO.File]::WriteAllText($other, 'keep')
+    if ($env:OS -eq 'Windows_NT') {
+        $aliasPath = Join-Path $testRoot 'junction'
+        $null = New-Item -ItemType Junction -Path $aliasPath -Target $installPath
+        try {
+            & $installer -Uninstall -InstallDir $aliasPath
+            throw 'Accepted junction'
+        } catch {
+            if ($_.Exception.Message -notlike '*Refusing reparse point*') { throw }
+        } finally {
+            [IO.Directory]::Delete($aliasPath)
+        }
+    }
+    & $installer -InstallDir $installPath -Uninstall
+    & $installer -InstallDir $installPath -Uninstall
+    if ([IO.File]::Exists($installed) -or [IO.File]::Exists((Join-Path $installPath '.nana-install.sha256'))) {
+        throw 'Incomplete uninstall'
+    }
+    if ([IO.File]::ReadAllText($other) -ne 'keep') { throw 'Lost adjacent file' }
+    [IO.File]::Delete($other)
+    $route = "download/v$releaseVersion"
     $null = [IO.Directory]::CreateDirectory($installed)
     try {
         & $installer -InstallDir $installPath -Version $releaseVersion

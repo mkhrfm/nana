@@ -66,8 +66,8 @@ symlinks. Use an absolute prefix to install into another prefix's `bin`
 directory. No sudo is needed for a user-owned prefix. The installer leaves
 your settings and shell startup files alone. If needed, add
 `export PATH="$HOME/.local/bin:$PATH"` to your shell profile.
-Check `command -v nana` and `nana --version`. To uninstall the default
-installation, run `rm "$HOME/.local/bin/nana"`. This preserves your settings.
+Check `command -v nana` and `nana --version`. See [Uninstall](#uninstall)
+for removal instructions.
 
 ### Homebrew
 
@@ -132,9 +132,7 @@ nana --version
 ```
 
 For future sessions, add `%LOCALAPPDATA%\Programs\Nana\bin` to your user
-PATH. To uninstall, remove that PATH entry if added and run
-`Remove-Item -LiteralPath "$env:LOCALAPPDATA\Programs\Nana\bin\nana.exe"`.
-Your configuration is preserved.
+PATH. See [Uninstall](#uninstall) for removal instructions.
 
 ### GitHub Releases
 
@@ -160,6 +158,40 @@ The macOS binary has no Developer ID signature or Apple notarization.
 The Windows executable has no publisher signature. Gatekeeper or
 SmartScreen may warn or block execution. If you prefer to build locally,
 follow the instructions below.
+
+## Uninstall
+
+Close Nana and use the same method you used to install it. For Homebrew,
+run `brew uninstall nana`. For Scoop, run `scoop uninstall nana`.
+
+For the shell installer, run the following or use a saved copy with
+`sh install.sh --uninstall`. Append `--prefix /your/prefix` for a custom prefix.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mkhrfm/nana/main/install.sh | sh -s -- --uninstall
+```
+
+For the PowerShell installer, run the following or use a saved copy with
+`.\install.ps1 -Uninstall`. Append `-InstallDir 'C:\your\bin'` for a custom
+directory.
+
+```powershell
+& ([scriptblock]::Create((Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/mkhrfm/nana/main/install.ps1'))) -Uninstall
+```
+
+Both installers record the executable's SHA-256 in `.nana-install.sha256`
+beside the executable. Uninstall uses that local record without downloading
+a release or running Nana. It removes only the matching executable and
+record. A missing executable is a successful no-op. If the path contains
+a symlink or junction, use the real directory path. Settings, themes,
+recovery files and directories stay in place. Remove any PATH entry you
+added solely for Nana yourself.
+
+For older installations without a record or changed binaries, confirm
+ownership and location before deleting anything manually. For standalone
+copies at the default paths, use `rm "$HOME/.local/bin/nana"` or
+`Remove-Item -LiteralPath "$env:LOCALAPPDATA\Programs\Nana\bin\nana.exe"`.
+Remove the adjacent `.nana-install.sha256` too if it belongs to that copy.
 
 ## Build and run
 
