@@ -1417,6 +1417,40 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
+    fn ctime_only_metadata_updates_do_not_cancel_save() {
+        use std::os::unix::fs::MetadataExt;
+        let bump_ctime = |path: &Path| {
+            let before = fs::symlink_metadata(path).unwrap();
+            let before_ctime = (before.ctime(), before.ctime_nsec());
+            let mode = before.permissions().mode() & 0o7777;
+            for _ in 0..100 {
+                std::thread::sleep(std::time::Duration::from_millis(1));
+                fs::set_permissions(path, fs::Permissions::from_mode(mode)).unwrap();
+                let after = fs::symlink_metadata(path).unwrap();
+                if (after.ctime(), after.ctime_nsec()) != before_ctime {
+                    assert_eq!(FileVersion::of(&after), FileVersion::of(&before));
+                    return;
+                }
+            }
+            panic!("ctime did not advance after updating metadata");
+        };
+
+        let fixture = Fixture::new(b"before");
+        let observed = Observed::at(&fixture.0).unwrap().unwrap();
+        bump_ctime(&fixture.0);
+        let target = Target::open(&fixture.0, observed).unwrap();
+        let (mut candidate, mut stage) =
+            Staging::new(fixture.0.parent().unwrap(), &fixture.0, true).unwrap();
+        candidate.write_all(b"after").unwrap();
+        target.prepare(&candidate).unwrap();
+        candidate.sync_all().unwrap();
+        bump_ctime(&fixture.0);
+        stage.publish(Some(&target), &fixture.0).unwrap();
+        assert_eq!(fs::read(&fixture.0).unwrap(), b"after");
+    }
+
+    #[cfg(unix)]
+    #[test]
     fn confirmed_overwrite_and_recreation_reject_substituted_files_and_symlinks() {
         use std::os::unix::fs::symlink;
         let fixture = Fixture::new(b"source");

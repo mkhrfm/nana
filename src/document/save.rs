@@ -39,14 +39,12 @@ impl FileVersion {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) struct Observed {
     pub(super) version: FileVersion,
-    ctime: (i64, i64),
 }
 
 impl Observed {
     fn of(m: &Metadata) -> Self {
         Self {
             version: FileVersion::of(m),
-            ctime: (m.ctime(), m.ctime_nsec()),
         }
     }
 
